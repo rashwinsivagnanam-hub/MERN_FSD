@@ -1,24 +1,20 @@
-
 const express = require("express");
 const router = express.Router();
+const { protect } = require("../middleware/authMiddleware");
 
 const {
+    createUser,
     getAllUsers,
     getAUser,
     updateUser,
     deleteUser
 } = require("../controllers/userController");
 
-// GET ALL USERS
-router.get("/", getAllUsers);
 
-// GET A SINGLE USER
-router.get("/:id", getAUser);
-
-// UPDATE USER
+router.get("/", protect, getAllUsers);
+router.get("/:id", protect, getAUser);
 router.put("/:id", updateUser);
-
-// DELETE USER
 router.delete("/:id", deleteUser);
+
 
 module.exports = router;

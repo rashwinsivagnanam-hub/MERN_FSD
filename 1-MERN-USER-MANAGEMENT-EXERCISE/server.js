@@ -5,8 +5,9 @@ const mongoose = require("mongoose");
 const app = express();
 
 app.use(express.json());
-
+app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/users", require("./routes/userRoutes"));
+
 
 async function startServer() {
     try {
